@@ -1,0 +1,39 @@
+{
+  "network": {
+    "alias": "studionet",
+    "chainId": 61999,
+    "chainIdHex": "0xF22F",
+    "rpc": "https://studio.genlayer.com/api",
+    "explorer": "https://explorer-studio.genlayer.com",
+    "currency": "GEN",
+    "environment": "hosted development (stable)"
+  },
+  "contract": {
+    "name": "VerdictLoom",
+    "address": "0xb522EaADb05f973ff77B87f0bB8dF1d687b0137C",
+    "explorerUrl": "https://explorer-studio.genlayer.com/address/0xb522EaADb05f973ff77B87f0bB8dF1d687b0137C",
+    "schema": "verdict-loom-v1",
+    "source": "contracts/VerdictLoom.py",
+    "sourceBytes": 12130,
+    "sourceSha256": "22d520780b50e7f5b937c67c94f1d43ad8b304c5b84fe7f27ac7128baa65a971",
+    "constructorArgs": [],
+    "value": "0 GEN"
+  },
+  "transactions": {
+    "deploy": null,
+    "open_case": null,
+    "assess": null,
+    "activate": null
+  },
+  "observedResults": {
+    "caseId": null,
+    "decision": null,
+    "status": null,
+    "certificateHash": null
+  },
+  "verification": {
+    "sourceParity": "unverified",
+    "lifecycleRecorded": false,
+    "note": "Transaction hashes stay null until a finalized, successful receipt is copied from the explorer. Never invent them."
+  }
+}

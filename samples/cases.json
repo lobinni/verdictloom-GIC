@@ -1,0 +1,103 @@
+{
+  "open_case": {
+    "functionName": "open_case",
+    "args": [
+      "Release board",
+      "Which option should the release board pick?",
+      "[{\"key\":\"alpha\",\"label\":\"Ship the release candidate\"},{\"key\":\"beta\",\"label\":\"Hold the release candidate\"}]"
+    ],
+    "expected": {
+      "return": 0,
+      "get_case.status": "OPEN",
+      "get_case.locked.options.length": 2
+    }
+  },
+  "assess": {
+    "functionName": "assess",
+    "args": [0, "<exact case_hash from get_case(0)>"],
+    "controlled_model_output": {
+      "ballots": [
+        { "scores": [9, 4], "note": "Alpha clears every gate." },
+        { "scores": [8, 5], "note": "Beta is close but behind." },
+        { "scores": [7, 3], "note": "Alpha leads on merit." }
+      ],
+      "caveat": "NONE"
+    },
+    "expected": {
+      "decision": "CERTIFIED",
+      "aggregate.medians": [8, 4],
+      "aggregate.ranking": [0, 1],
+      "aggregate.margin": 4,
+      "aggregate.quorum": 3,
+      "get_case.status": "CERTIFIED",
+      "reviewer_prompts": 2
+    }
+  },
+  "activate": {
+    "functionName": "activate",
+    "args": [0, "<exact receipt_hash from get_case(0)>"],
+    "expected": {
+      "return": "<certificate_hash>",
+      "get_case.status": "ACTIVE",
+      "get_case.certificate.winner": "alpha",
+      "get_case.certificate.ranking": ["alpha", "beta"]
+    }
+  },
+  "verdict": {
+    "functionName": "verdict",
+    "args": [0, "<certificate_hash>", "alpha"],
+    "view": true,
+    "expected": {
+      "selected": true,
+      "rank": 0,
+      "median": 8,
+      "margin": 4,
+      "quorum": 3,
+      "model_calls": 0
+    }
+  },
+  "contested_by_margin": {
+    "note": "margin 1 is below MIN_MARGIN 2 -> CONTESTED, activation is blocked",
+    "controlled_model_output": {
+      "ballots": [
+        { "scores": [6, 5], "note": "n1" },
+        { "scores": [5, 6], "note": "n2" },
+        { "scores": [6, 5], "note": "n3" }
+      ],
+      "caveat": "NONE"
+    },
+    "expected": {
+      "decision": "CONTESTED",
+      "status_after_attempt_1": "RETRYABLE",
+      "status_after_attempt_2": "CONTESTED_FINAL"
+    }
+  },
+  "contested_by_quorum": {
+    "note": "the winner holds only 1 of 3 personal tops -> CONTESTED even though margin is 5",
+    "controlled_model_output": {
+      "ballots": [
+        { "scores": [10, 0, 0], "note": "n1" },
+        { "scores": [5, 9, 0], "note": "n2" },
+        { "scores": [5, 0, 9], "note": "n3" }
+      ],
+      "caveat": "NONE"
+    },
+    "expected": { "decision": "CONTESTED", "aggregate.quorum": 1 }
+  },
+  "unresolved_open_world": {
+    "note": "caveat CONTEXT_GAP is never certified",
+    "controlled_model_output": {
+      "ballots": [
+        { "scores": [1, 2], "note": "n1" },
+        { "scores": [1, 2], "note": "n2" },
+        { "scores": [1, 2], "note": "n3" }
+      ],
+      "caveat": "CONTEXT_GAP"
+    },
+    "expected": {
+      "decision": "UNRESOLVED",
+      "get_case.status_after_attempt_2": "UNRESOLVED_FINAL",
+      "receipt.ballots": null
+    }
+  }
+}
