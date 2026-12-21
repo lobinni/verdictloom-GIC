@@ -3,10 +3,6 @@
 A **GenLayer Intelligent Contract** that turns a short, subjective question into a
 canonical ranking certificate — deterministically.
 
-> Repository layout: this folder (`verdict-loom/`) is the whole Intelligent Contracts
-> project — contract, tests, samples, docs and the deployment record. The web UI lives
-> in `../frontend/` and only ever *sends* calls; it contains no business logic.
-
 ## Deployment
 
 | Field | Value |
